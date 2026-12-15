@@ -43,7 +43,7 @@ MESSAGE - Human-readable detail about the event.
 
 This log entry shows that the MoveWeeklyVMsExample workflow identified the backup folder 20260516_AppServerVM01 for movement.
 
-The workflow was running in DRY_RUN mode, so the operation was logged as SIMULATED and no filesystem changes were made.
+The workflow was running in DRY_RUN mode, so the operation was logged as SIMULATED and the backup data stayed unchanged.
 
 If the workflow had been executed in LIVE mode, the backup folder would have been moved to its configured destination.
 
@@ -179,7 +179,7 @@ A normal workflow should be readable from top to bottom:
 - BOOT confirms framework initialization.
 - VALIDATE confirms paths and system checks passed.
 - LOCK_CHECK and LOCK_ACQUIRE confirm the job is not already running.
-- START and MODE show the workflow began and whether it is DRY_RUN or LIVE.
+- MODE and operation-specific START entries show the workflow began and whether it is DRY_RUN or LIVE.
 - DISCOVER or SCAN shows what backup sets were found.
 - COPY, MOVE, DELETE, RENAME, or RETENTION lines show the primary work being performed.
 - SUMMARY shows operation totals.
@@ -189,11 +189,9 @@ A normal workflow should be readable from top to bottom:
 
 ## Sample Output Files
 
-- `sample-output/copy_weekly_backups_example.log`
-  - Demonstrates stamping non-dated backup folders and simulating copy operations.
+These runs use disposable folders and sanitized paths. COPY and MOVE used simulated available space to exercise the success branch. Match the run ID in the second field when multiple runs share a daily file.
 
-- `sample-output/move_weekly_vms_example.log`
-  - Demonstrates moving weekly VM backup sets into a monthly/archive location.
-
-- `sample-output/trim_monthly_backups_example.log`
-  - Demonstrates retention cleanup by keeping the newest backup sets and simulating deletion of older sets.
+- [STAMP](../sample-output/stamp_weekly_backups_example.log) shows three proposed renames. The stamp summary 3/0 means three simulated successes and zero failures.
+- [COPY](../sample-output/copy_weekly_backups_example.log) selects undated folders without renaming them.
+- [MOVE](../sample-output/move_monthly_archives_example.log) selects the oldest group and simulates cleanup.
+- [TRIM](../sample-output/trim_retention_example.log) finds six dates and proposes deleting the oldest group to retain five.

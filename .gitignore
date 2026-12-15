@@ -33,3 +33,6 @@ logs/
 
 # Local environment overrides
 local.config.sh
+
+# Private site drivers
+/jobs/

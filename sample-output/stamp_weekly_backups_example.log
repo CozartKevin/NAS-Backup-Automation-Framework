@@ -1,0 +1,17 @@
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | BOOT | script | 0 | SUCCESS | bootstrap initialized
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | MODE | script | 0 | SUCCESS | EXECUTION_MODE=DRY_RUN
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | VALIDATE | /mnt/primary_storage/windows_image_backups | 0 | OK | path validated
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | LOCK_CHECK | /tmp/windows_image_weekly.lock | 0 | START | checking lock
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | LOCK_ACQUIRE | /tmp/windows_image_weekly.lock | 1 | SUCCESS | lock acquired
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | DISCOVER | folder_count | 3 | SUCCESS | folder discovery complete mode=non_date
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | DISCOVER | folder_list | 3 | SUCCESS | Server01;Server02;Server03
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | STAMP_VALIDATE | /mnt/primary_storage/windows_image_backups | 3 | OK | expected=3 actual=3
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | STAMP | Server01 | 0 | START | renaming
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | RENAME | Server01->20261214_Server01 | 0 | SIMULATED | would rename
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | STAMP | Server02 | 0 | START | renaming
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | RENAME | Server02->20261214_Server02 | 0 | SIMULATED | would rename
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | STAMP | Server03 | 0 | START | renaming
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | RENAME | Server03->20261214_Server03 | 0 | SIMULATED | would rename
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | SUMMARY | stamp | 3/0 | SUCCESS | stamp complete
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | RUN_COMPLETE | script | 00:00:00 | SUCCESS | finished mode=DRY_RUN
+2026-12-14T20:19:54Z | 20261214T201953Z-120 | INFO | NAS-STAMP | StampWeeklyBackups | ExampleNAS | LOCK_RELEASE | /tmp/windows_image_weekly.lock | 0 | SUCCESS | lock released

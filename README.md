@@ -1,5 +1,22 @@
 # NAS Backup Automation Framework
 
+[What changed in v1.2.0](CHANGELOG.md) · [Upgrade from v1.1.0](CHANGELOG.md#upgrading-from-v110)
+
+## First deployment
+
+[Follow the setup guide](docs/quick-start.md) · [Troubleshoot startup](docs/troubleshooting.md) · [Compare sample logs](docs/logging-format.md#sample-output-files)
+
+The framework manages existing backups. Start in the extracted directory containing `lib/` and `examples/`. Run `bash tests/driver_smoke.sh` against temporary data, then copy **one** template directly into `jobs/`. Edit the settings above the “End site settings” comment in your private copy. Leave `FRAMEWORK_ROOT` blank in that layout. For drivers stored elsewhere, set it to the absolute directory containing `lib/`.
+
+| I want to… | Start with | Choose |
+| --- | --- | --- |
+| Date machine folders in place | [STAMP](examples/stamp_weekly_backups_example.sh) | Source and advisory count |
+| Copy or sync one group | [COPY](examples/copy_weekly_backups_example.sh) | Source, destination and selection mode |
+| Move the oldest group | [MOVE](examples/move_monthly_archives_example.sh) | Source and destination |
+| Remove older groups | [TRIM](examples/trim_retention_example.sh) | Source and number of dates to keep |
+
+All four templates default to `DRY_RUN`. COPY runs independently of STAMP. Existing installations upgrading from 1.1.0 should keep their private drivers and review the [selection rules](docs/quick-start.md#operation-specific-decisions) before replacing a combined workflow.
+
 ## Overview
 
 This project is a refactor of a collection of Bash scripts used to manage backups across a multi-tier Synology NAS environment.
@@ -27,15 +44,11 @@ The end result is a more maintainable automation framework that:
 * Produces consistent structured logs
 * Simplifies troubleshooting
 * Supports DRY_RUN validation
-* Provides a foundation for reusable reporting and log aggregation.
-
----
+* Supports automated reporting from structured logs
 
 ## Related Projects
 
-The NAS Backup Automation Framework implements a standardized structured logging format designed to support reusable reporting and monitoring.
-
-- **[Structured Log Report Generator](https://github.com/CozartKevin/Structured-Log-Report-Generator)** – Consumes the framework's structured logs and generates interactive HTML dashboards along with CSV and JSON reports for operational review.
+[Structured Log Report Generator](https://github.com/CozartKevin/Structured-Log-Report-Generator) reads the framework’s structured logs and generates HTML dashboards, CSV files and JSON reports.
 
 ---
 
@@ -54,18 +67,14 @@ The NAS Backup Automation Framework implements a standardized structured logging
 
 ## Repository Structure
 
-```text
-NAS-Backup-Automation-Framework/
-├── lib/
-│   ├── core/           # Framework services
-│   └── backup/         # Backup operation libraries
-│
-├── examples/           # Reference driver scripts
-│
-├── docs/               # Additional documentation
-│
-└── sample-output/      # Sanitized example logs
-```
+| Directory | Contents |
+| --- | --- |
+| lib/core and lib/backup | Shared framework and operation libraries |
+| examples | Templates to copy |
+| jobs | Private drivers created during setup |
+| logs | Default daily output after running a job |
+| tests | Disposable dry-run checks |
+| docs and sample-output | Setup, architecture, troubleshooting and sample logs |
 
 ## Using the Framework
 
@@ -154,7 +163,7 @@ Workflows are launched through Synology Task Scheduler and follow a standardized
 
 ### DRY_RUN
 
-DRY_RUN executes the workflow without modifying the environment.
+DRY_RUN creates logs and temporary locks while simulating backup operations.
 
 Actions that would have been performed are logged but not executed, allowing workflow validation before production use.
 
@@ -175,13 +184,7 @@ Additional documentation is available in:
 
 ## Sample Output
 
-Sanitized example logs are available in:
-
-* `sample-output/copy_weekly_backups_example.log`
-* `sample-output/move_weekly_VMs_example.log`
-* `sample-output/trim_monthly_backups_example.log`
-
----
+See the [four annotated dry-run examples](docs/logging-format.md#sample-output-files). The older weekly VM and monthly retention logs are retained for historical comparison.
 
 ## Sanitization Notes
 
@@ -196,7 +199,7 @@ Client names, server names, storage paths, schedules, and environment-specific d
 * Developed and tested within a Synology NAS environment.
 * Example workflows are simplified and sanitized.
 * Environment-specific scheduling and monitoring integrations are not included.
-* No standalone automated testing framework currently exists.
+* The included smoke test exercises driver startup and dry runs. Live storage operations and restores require separate testing.
 
 ---
 

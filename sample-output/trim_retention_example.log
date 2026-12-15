@@ -1,0 +1,16 @@
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | BOOT | script | 0 | SUCCESS | bootstrap initialized
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | MODE | script | 0 | SUCCESS | EXECUTION_MODE=DRY_RUN
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | VALIDATE | /mnt/archive_storage/monthly_backups | 0 | OK | path validated
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | LOCK_CHECK | /tmp/monthly_archives.lock | 0 | START | checking lock
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | LOCK_ACQUIRE | /tmp/monthly_archives.lock | 1 | SUCCESS | lock acquired
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | MODE | /mnt/archive_storage/monthly_backups | 0 | SUCCESS | mode=DRY_RUN
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | SCAN | /mnt/archive_storage/monthly_backups | 0 | SUCCESS | directory scan
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | DISCOVER | dates_count | 6 | SUCCESS | backup sets found
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | DISCOVER | dates_list | 6 | SUCCESS | 20250101;20250201;20250301;20250401;20250501;20250601
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | RETENTION | keep | 5 | SUCCESS | retention applied
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | RETENTION | delete_count | 1 | SUCCESS | scheduled deletions
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | DELETE | 20250101 | 0 | START | processing batch
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | DELETE | 20250101_Server01 | 0 | SIMULATED | would delete
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | SUMMARY | batch | 1/0 | SUCCESS | cleanup complete
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | RUN_COMPLETE | script | 00:00:00 | SUCCESS | finished mode=DRY_RUN
+2026-12-14T20:19:54Z | 20261214T201954Z-172 | INFO | NAS-CLEAR | TrimRetention | ExampleNAS | LOCK_RELEASE | /tmp/monthly_archives.lock | 0 | SUCCESS | lock released

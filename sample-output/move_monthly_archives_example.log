@@ -1,0 +1,14 @@
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | BOOT | script | 0 | SUCCESS | bootstrap initialized
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | MODE | script | 0 | SUCCESS | EXECUTION_MODE=DRY_RUN
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | VALIDATE | /mnt/archive_storage/monthly_backups | 0 | OK | SRC validated
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | VALIDATE | /mnt/long_term_storage/monthly_backups | 0 | OK | DST validated
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | VALIDATE | SYSTEM | 0 | OK | preflight passed
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | LOCK_CHECK | /tmp/monthly_archives.lock | 0 | START | checking lock
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | LOCK_ACQUIRE | /tmp/monthly_archives.lock | 1 | SUCCESS | lock acquired
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | DISCOVER | folder_count | 1 | SUCCESS | folder discovery complete
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | DISCOVER | folder_list | 1 | SUCCESS | 20250101_Server01
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | MOVE | 20250101_Server01 | 0 | SIMULATED | would move
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | CLEAN | 20250101_Server01 | 0 | SIMULATED | would remove empty directory
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | SUMMARY | batch | 1/0 | SUCCESS | move complete
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | RUN_COMPLETE | script | 00:00:00 | SUCCESS | finished mode=DRY_RUN
+2026-12-14T20:19:53Z | 20261214T201953Z-64 | INFO | NAS-MOVE | MoveMonthlyArchives | ExampleNAS | LOCK_RELEASE | /tmp/monthly_archives.lock | 0 | SUCCESS | lock released
