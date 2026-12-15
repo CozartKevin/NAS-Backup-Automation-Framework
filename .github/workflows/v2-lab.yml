@@ -1,0 +1,26 @@
+name: V2 offline workflow lab
+on:
+  push:
+    branches: ['feature/refactor-v2.0']
+    paths: ['labs/v2/**', '.github/workflows/v2-lab.yml']
+  pull_request:
+    paths: ['labs/v2/**', '.github/workflows/v2-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        shell: bash
+        working-directory: labs/v2
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Test policy and configuration
+        run: bash tests/run.sh
+      - name: Check examples
+        run: bash tests/examples.sh
